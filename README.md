@@ -5,6 +5,7 @@ A modern React-based chat interface for interacting with AI models through the E
 ## Features
 
 - **Chat Interface**: Clean, terminal-inspired chat UI with real-time messaging
+- **Streaming Responses (optional)**: Toggle token-by-token streaming for faster perceived responses
 - **API Key Management**: Secure client-side storage of API keys with visual indicators
 - **Responsive Design**: Works on desktop and mobile devices
 - **Error Handling**: Graceful error handling for API failures
@@ -44,23 +45,28 @@ A modern React-based chat interface for interacting with AI models through the E
    npm start
    ```
 
-4. Open your browser and navigate to `http://localhost:3001`
+4. Open your browser and navigate to `http://localhost:3000`
 
 ### Usage
 
 1. **Set API Key**: Click the "API Key" button in the top menu to set your EigenAI API key
-2. **Start Chatting**: Type your message in the input field and press Enter or click Send
-3. **View Responses**: AI responses will appear in the chat interface
+2. **Optional: Enable Streaming**: Click the "Streaming" button in the top menu to toggle streaming On/Off
+3. **Start Chatting**: Type your message in the input field and press Enter or click Send
+4. **View Responses**: AI responses will appear in the chat interface
 
 ## API Configuration
 
 The application uses a proxy server to avoid CORS issues:
-- **Frontend**: `http://localhost:3001` (React app)
+- **Frontend**: `http://localhost:3000` (React app)
 - **Proxy Server**: `http://localhost:3002` (Express server)
 - **Backend API**: `https://eigenai.eigencloud.xyz/v1/chat/completions`
 - **Model**: `gpt-oss-120b-f16`
 - **Max Tokens**: 120
 - **Seed**: 42
+
+When streaming is enabled, the app uses a streaming proxy endpoint that forwards Server-Sent Events (SSE):
+- **Streaming Proxy**: `POST http://localhost:3002/api/chat/completions/stream`
+- The server sets `stream: true` and relays upstream SSE events to the client, which incrementally renders the response.
 
 The proxy server handles the API calls and forwards them to the EigenAI endpoint with proper CORS headers.
 
@@ -96,7 +102,7 @@ package.json               # Dependencies and scripts
 - `npm start` - Runs the React app in development mode
 - `npm run server` - Runs the Express proxy server
 - `npm run dev` - Runs both the proxy server and React app concurrently
-- `npm build` - Builds the app for production
+- `npm run build` - Builds the app for production
 - `npm test` - Launches the test runner
 - `npm eject` - Ejects from Create React App (one-way operation)
 

@@ -8,6 +8,7 @@ import TokensDialog from './components/TokensDialog';
 function App() {
   const [apiKey, setApiKey] = useState('');
   const [maxTokens, setMaxTokens] = useState(120);
+  const [streamingEnabled, setStreamingEnabled] = useState(false);
   const [showApiKeyDialog, setShowApiKeyDialog] = useState(false);
   const [showTokensDialog, setShowTokensDialog] = useState(false);
 
@@ -15,11 +16,15 @@ function App() {
   useEffect(() => {
     const savedApiKey = localStorage.getItem('determinal_api_key');
     const savedMaxTokens = localStorage.getItem('determinal_max_tokens');
+    const savedStreaming = localStorage.getItem('determinal_streaming');
     if (savedApiKey) {
       setApiKey(savedApiKey);
     }
     if (savedMaxTokens) {
       setMaxTokens(parseInt(savedMaxTokens, 10));
+    }
+    if (savedStreaming) {
+      setStreamingEnabled(savedStreaming === 'true');
     }
   }, []);
 
@@ -36,6 +41,11 @@ function App() {
   useEffect(() => {
     localStorage.setItem('determinal_max_tokens', maxTokens.toString());
   }, [maxTokens]);
+
+  // Save streaming preference
+  useEffect(() => {
+    localStorage.setItem('determinal_streaming', streamingEnabled ? 'true' : 'false');
+  }, [streamingEnabled]);
 
   const handleApiKeySubmit = (key) => {
     setApiKey(key);
@@ -63,15 +73,21 @@ function App() {
     setShowTokensDialog(false);
   };
 
+  const handleStreamingClick = () => {
+    setStreamingEnabled((prev) => !prev);
+  };
+
   return (
     <div className="App">
       <Header 
         onApiKeyClick={handleApiKeyClick}
         onTokensClick={handleTokensClick}
+        onStreamingClick={handleStreamingClick}
         hasApiKey={!!apiKey}
         maxTokens={maxTokens}
+        streamingEnabled={streamingEnabled}
       />
-      <Chat apiKey={apiKey} maxTokens={maxTokens} onApiKeyRequired={() => setShowApiKeyDialog(true)} />
+      <Chat apiKey={apiKey} maxTokens={maxTokens} streamingEnabled={streamingEnabled} onApiKeyRequired={() => setShowApiKeyDialog(true)} />
       {showApiKeyDialog && (
         <ApiKeyDialog
           onSubmit={handleApiKeySubmit}
