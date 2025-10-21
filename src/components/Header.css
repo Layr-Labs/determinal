@@ -1,0 +1,102 @@
+.header {
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #333;
+  padding: 0 20px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.header-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+  filter: brightness(4) saturate(3);
+  transition: filter 0.2s ease;
+}
+
+.logo:hover {
+  filter: brightness(5) saturate(4);
+}
+
+.app-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #8b5cf6;
+  font-family: 'Courier New', monospace;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tokens-button {
+  background: none;
+  border: 1px solid #333;
+  color: #8b5cf6;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-family: 'Courier New', monospace;
+}
+
+.tokens-button:hover {
+  background-color: #333;
+  border-color: #8b5cf6;
+}
+
+.api-key-button {
+  background: none;
+  border: 1px solid #333;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.api-key-button:hover {
+  background-color: #333;
+  border-color: #555;
+}
+
+.api-key-indicator {
+  font-size: 12px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.api-key-indicator.valid {
+  background-color: #00ff00;
+  color: #000000;
+}
+
+.api-key-indicator.invalid {
+  background-color: #ff0000;
+  color: #ffffff;
+}
