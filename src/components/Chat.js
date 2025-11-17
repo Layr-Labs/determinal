@@ -27,7 +27,7 @@ const parseEigenAIResponse = (rawContent) => {
   };
 };
 
-const Chat = ({ apiKey, maxTokens, seed, streamingEnabled, onApiKeyRequired }) => {
+const Chat = ({ apiKey, maxTokens, seed, streamingEnabled, model, onApiKeyRequired }) => {
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -83,7 +83,7 @@ const Chat = ({ apiKey, maxTokens, seed, streamingEnabled, onApiKeyRequired }) =
           },
           body: JSON.stringify({
             apiKey: apiKey,
-            model: 'gpt-oss-120b-f16',
+            model: model,
             max_tokens: maxTokens,
             seed: seed,
             messages: [
@@ -156,7 +156,7 @@ const Chat = ({ apiKey, maxTokens, seed, streamingEnabled, onApiKeyRequired }) =
           },
           body: JSON.stringify({
             apiKey: apiKey,
-            model: 'gpt-oss-120b-f16',
+            model: model,
             max_tokens: maxTokens,
             seed: seed,
             messages: [

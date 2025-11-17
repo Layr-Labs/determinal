@@ -5,15 +5,18 @@ import Chat from './components/Chat';
 import ApiKeyDialog from './components/ApiKeyDialog';
 import TokensDialog from './components/TokensDialog';
 import SeedDialog from './components/SeedDialog';
+import ModelDialog from './components/ModelDialog';
 
 function App() {
   const [apiKey, setApiKey] = useState('');
   const [maxTokens, setMaxTokens] = useState(120);
   const [seed, setSeed] = useState(42);
   const [streamingEnabled, setStreamingEnabled] = useState(false);
+  const [selectedModel, setSelectedModel] = useState('gpt-oss-120b-f16');
   const [showApiKeyDialog, setShowApiKeyDialog] = useState(false);
   const [showTokensDialog, setShowTokensDialog] = useState(false);
   const [showSeedDialog, setShowSeedDialog] = useState(false);
+  const [showModelDialog, setShowModelDialog] = useState(false);
 
   // Load API key and max tokens from localStorage on component mount
   useEffect(() => {
@@ -21,6 +24,7 @@ function App() {
     const savedMaxTokens = localStorage.getItem('determinal_max_tokens');
     const savedSeed = localStorage.getItem('determinal_seed');
     const savedStreaming = localStorage.getItem('determinal_streaming');
+    const savedModel = localStorage.getItem('determinal_model');
     if (savedApiKey) {
       setApiKey(savedApiKey);
     }
@@ -32,6 +36,9 @@ function App() {
     }
     if (savedStreaming) {
       setStreamingEnabled(savedStreaming === 'true');
+    }
+    if (savedModel) {
+      setSelectedModel(savedModel);
     }
   }, []);
 
@@ -58,6 +65,11 @@ function App() {
   useEffect(() => {
     localStorage.setItem('determinal_streaming', streamingEnabled ? 'true' : 'false');
   }, [streamingEnabled]);
+
+  // Save selected model
+  useEffect(() => {
+    localStorage.setItem('determinal_model', selectedModel);
+  }, [selectedModel]);
 
   const handleApiKeySubmit = (key) => {
     setApiKey(key);
@@ -102,6 +114,19 @@ function App() {
     setStreamingEnabled((prev) => !prev);
   };
 
+  const handleModelClick = () => {
+    setShowModelDialog(true);
+  };
+
+  const handleModelSubmit = (modelId) => {
+    setSelectedModel(modelId);
+    setShowModelDialog(false);
+  };
+
+  const handleModelClose = () => {
+    setShowModelDialog(false);
+  };
+
   return (
     <div className="App">
       <Header 
@@ -109,12 +134,21 @@ function App() {
         onTokensClick={handleTokensClick}
         onSeedClick={handleSeedClick}
         onStreamingClick={handleStreamingClick}
+        onModelClick={handleModelClick}
         hasApiKey={!!apiKey}
         maxTokens={maxTokens}
         seed={seed}
         streamingEnabled={streamingEnabled}
+        selectedModel={selectedModel}
       />
-      <Chat apiKey={apiKey} maxTokens={maxTokens} seed={seed} streamingEnabled={streamingEnabled} onApiKeyRequired={() => setShowApiKeyDialog(true)} />
+      <Chat
+        apiKey={apiKey}
+        maxTokens={maxTokens}
+        seed={seed}
+        streamingEnabled={streamingEnabled}
+        model={selectedModel}
+        onApiKeyRequired={() => setShowApiKeyDialog(true)} 
+      />
       {showApiKeyDialog && (
         <ApiKeyDialog
           onSubmit={handleApiKeySubmit}
@@ -134,6 +168,15 @@ function App() {
           onSubmit={handleSeedSubmit}
           onClose={handleSeedClose}
           currentSeed={seed}
+        />
+      )}
+      {showModelDialog && (
+        <ModelDialog
+          apiKey={apiKey}
+          currentModel={selectedModel}
+          onSubmit={handleModelSubmit}
+          onClose={handleModelClose}
+          onRequestApiKey={handleApiKeyClick}
         />
       )}
     </div>

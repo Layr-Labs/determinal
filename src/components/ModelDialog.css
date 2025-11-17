@@ -1,0 +1,94 @@
+.model-dialog {
+  max-width: 640px;
+}
+
+.model-dialog .dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.model-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.refresh-button {
+  background: none;
+  border: 1px solid #333;
+  color: #8b5cf6;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  transition: all 0.2s ease;
+}
+
+.refresh-button:hover:not(:disabled) {
+  border-color: #8b5cf6;
+  background-color: #232323;
+}
+
+.refresh-button:disabled {
+  color: #666;
+  border-color: #333;
+  cursor: not-allowed;
+}
+
+.model-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.model-item {
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+  background-color: #0c0c0c;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.model-item.selected {
+  border-color: #8b5cf6;
+  background-color: #151019;
+}
+
+.model-item input[type="radio"] {
+  margin-top: 4px;
+}
+
+.model-id {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.model-meta {
+  font-size: 12px;
+  color: #b2b2b2;
+}
+
+.model-error {
+  color: #fca5a5;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.model-empty {
+  text-align: center;
+  padding: 20px;
+  color: #b5b5b5;
+  background-color: #101010;
+  border-radius: 8px;
+  border: 1px dashed #333;
+}

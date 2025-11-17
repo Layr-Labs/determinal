@@ -1,7 +1,18 @@
 import React from 'react';
 import './Header.css';
 
-const Header = ({ onApiKeyClick, onTokensClick, onSeedClick, onStreamingClick, hasApiKey, maxTokens, seed, streamingEnabled }) => {
+const Header = ({
+  onApiKeyClick,
+  onTokensClick,
+  onSeedClick,
+  onStreamingClick,
+  onModelClick,
+  hasApiKey,
+  maxTokens,
+  seed,
+  streamingEnabled,
+  selectedModel
+}) => {
   return (
     <header className="header">
       <div className="header-content">
@@ -10,6 +21,14 @@ const Header = ({ onApiKeyClick, onTokensClick, onSeedClick, onStreamingClick, h
           <h1 className="app-title">deTERMinal</h1>
         </div>
         <nav className="header-nav">
+          <button
+            className="tokens-button model-button"
+            onClick={onModelClick}
+            title={selectedModel}
+          >
+            <span>Model:</span>
+            <span className="model-button-label">{selectedModel}</span>
+          </button>
           <button
             className="tokens-button"
             onClick={onStreamingClick}

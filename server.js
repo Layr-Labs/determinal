@@ -101,6 +101,35 @@ app.post('/api/chat/completions/stream', async (req, res) => {
   }
 });
 
+// Models listing endpoint
+app.post('/api/models', async (req, res) => {
+  try {
+    const { apiKey } = req.body || {};
+    if (!apiKey) {
+      return res.status(400).json({ error: 'API key is required' });
+    }
+
+    const response = await fetch('https://eigenai.eigencloud.xyz/v1/models', {
+      method: 'GET',
+      headers: {
+        'X-API-Key': apiKey,
+        'Content-Type': 'application/json',
+      }
+    });
+
+    if (!response.ok) {
+      const text = await response.text().catch(() => '');
+      throw new Error(`Models request failed: ${response.status} ${response.statusText} ${text}`.trim());
+    }
+
+    const data = await response.json();
+    res.json(data);
+  } catch (error) {
+    console.error('Models endpoint error:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Proxy server running on http://localhost:${PORT}`);
 });

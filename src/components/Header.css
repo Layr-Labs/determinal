@@ -56,6 +56,20 @@
   font-family: 'Courier New', monospace;
 }
 
+.model-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  white-space: nowrap;
+}
+
+.model-button-label {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .tokens-button:hover {
   background-color: #333;
   border-color: #8b5cf6;
